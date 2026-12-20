@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EcoChallenge</string>
+    <string name="login">Connexion</string>
+    <string name="register">Inscription</string>
+    <string name="email">Email</string>
+    <string name="password">Mot de passe</string>
+    <string name="full_name">Nom complet</string>
+    <string name="challenges">Défis</string>
+    <string name="home">Accueil</string>
+    <string name="profile">Profil</string>
+    <string name="leaderboard">Classement</string>
+    <string name="teams">Équipes</string>
+    <string name="notifications">Notifications</string>
+    <string name="submit">Soumettre</string>
+    <string name="add_proof">Ajouter une preuve</string>
+    <string name="loading">Chargement…</string>
+</resources>

@@ -1,0 +1,36 @@
+﻿# .gitignore
+# Secrets
+.env
+*.local.properties
+application-local.yml
+
+# Backend
+backend/target/
+backend/uploads/
+backend/test-uploads/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Android
+android/.gradle/
+android/local.properties
+android/**/build/
+android/.idea/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.local.properties
+application-local.yml

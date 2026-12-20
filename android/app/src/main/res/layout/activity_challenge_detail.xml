@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/bg" android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chargement…" android:textSize="24sp" android:textStyle="bold" android:textColor="@color/green_dark" />
+        <TextView android:id="@+id/tvMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/green" android:layout_marginTop="8dp" />
+        <TextView android:id="@+id/tvDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+        <TextView android:id="@+id/tvInstructions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/muted" />
+        <EditText android:id="@+id/etDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Décrivez votre action" android:layout_marginTop="24dp" android:minLines="3" android:gravity="top" />
+        <Button android:id="@+id/btnPickProof" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ajouter une preuve" android:layout_marginTop="12dp" android:backgroundTint="@color/green_dark" />
+        <TextView android:id="@+id/tvProof" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Aucune preuve" android:layout_marginTop="8dp" android:textColor="@color/muted" />
+        <Button android:id="@+id/btnSubmit" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Soumettre ma participation" android:layout_marginTop="16dp" android:backgroundTint="@color/green" />
+        <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:visibility="gone" android:layout_marginTop="12dp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
