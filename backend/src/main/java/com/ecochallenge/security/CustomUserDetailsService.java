@@ -15,6 +15,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         User u = userRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("User not found"));
         var roles = userRepository.findRoleNames(u.getId()).stream()
                 .map(r -> new SimpleGrantedAuthority("ROLE_" + r)).collect(Collectors.toList());
-        return new org.springframework.security.core.userdetails.User(u.getEmail(), u.getPasswordHash(), u.isEnabled(), true, true, true, roles);
+        return new CustomUserDetails(u.getId(), u.getEmail(), u.getPasswordHash(), u.isEnabled(), roles);
     }
 }

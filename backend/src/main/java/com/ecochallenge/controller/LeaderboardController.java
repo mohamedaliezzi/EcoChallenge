@@ -1,26 +1,52 @@
 package com.ecochallenge.controller;
-import com.ecochallenge.repository.PointRepository;
-import org.springframework.jdbc.core.JdbcTemplate;
+
+import com.ecochallenge.service.LeaderboardService;
+import com.ecochallenge.util.PaginationUtil;
 import org.springframework.web.bind.annotation.*;
-import java.util.*;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
-@RequestMapping("/api/leaderboard")
 public class LeaderboardController {
-    private final PointRepository pointRepository;
-    private final JdbcTemplate jdbc;
-    public LeaderboardController(PointRepository pointRepository, JdbcTemplate jdbc){ this.pointRepository=pointRepository; this.jdbc=jdbc; }
+    private final LeaderboardService leaderboardService;
 
-    @GetMapping
-    public List<Map<String,Object>> leaderboard(@RequestParam(name="period", required=false, defaultValue="all") String period){
-        return pointRepository.leaderboard(period);
+    public LeaderboardController(LeaderboardService leaderboardService) { this.leaderboardService = leaderboardService; }
+
+    /** Contrat v1 : pagination complète (content/page/size/totalElements/totalPages/sort). */
+    @GetMapping("/api/v1/leaderboard")
+    public Map<String, Object> usersPageV1(@RequestParam(name = "period", required = false, defaultValue = "all") String period,
+                                           @RequestParam(name = "page", required = false) Integer page,
+                                           @RequestParam(name = "size", required = false) Integer size,
+                                           @RequestParam(name = "sort", required = false) String sort) {
+        return leaderboardService.usersPage(period, page, size, sort);
     }
 
-    @GetMapping("/teams")
-    public List<Map<String,Object>> teams(){
-        String sql = "SELECT t.id as team_id, t.name, COALESCE(SUM(u.total_points),0) as points, COUNT(tm.user_id) as members " +
-                "FROM teams t LEFT JOIN team_members tm ON tm.team_id=t.id LEFT JOIN users u ON u.id=tm.user_id " +
-                "GROUP BY t.id, t.name ORDER BY points DESC, t.name ASC";
-        return jdbc.queryForList(sql);
+    @GetMapping("/api/v1/leaderboard/teams")
+    public Map<String, Object> teamsPageV1(@RequestParam(name = "period", required = false, defaultValue = "all") String period,
+                                           @RequestParam(name = "page", required = false) Integer page,
+                                           @RequestParam(name = "size", required = false) Integer size,
+                                           @RequestParam(name = "sort", required = false) String sort) {
+        return leaderboardService.teamsPage(period, page, size, sort);
+    }
+
+    /** Routes historiques conservées : liste, pagination opt-in via page/size. */
+    @GetMapping({"/api/leaderboard", "/api/leaderboard/"})
+    public Object leaderboard(@RequestParam(name = "period", required = false, defaultValue = "all") String period,
+                              @RequestParam(name = "page", required = false) Integer page,
+                              @RequestParam(name = "size", required = false) Integer size,
+                              @RequestParam(name = "sort", required = false) String sort) {
+        if (PaginationUtil.requested(page, size)) return leaderboardService.usersPage(period, page, size, sort);
+        List<Map<String, Object>> users = leaderboardService.users(period);
+        return users;
+    }
+
+    @GetMapping("/api/leaderboard/teams")
+    public Object teams(@RequestParam(name = "period", required = false, defaultValue = "all") String period,
+                        @RequestParam(name = "page", required = false) Integer page,
+                        @RequestParam(name = "size", required = false) Integer size,
+                        @RequestParam(name = "sort", required = false) String sort) {
+        if (PaginationUtil.requested(page, size)) return leaderboardService.teamsPage(period, page, size, sort);
+        return leaderboardService.teams(period);
     }
 }

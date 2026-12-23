@@ -1,8 +1,11 @@
+# Valeurs de test uniquement : base isolée, secret factice, aucun service externe.
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/ecochallenge_test?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:root}
+  flyway:
+    enabled: false
   sql:
     init:
       mode: always
@@ -12,6 +15,11 @@ app:
   jwt:
     secret: test-secret-key-test-secret-key-test-secret-key-1234
     expiration-ms: 3600000
+  security:
+    rate-limit:
+      max-attempts: 1000
+    password-reset:
+      delivery: in-memory
   upload-dir: ./test-uploads
   cors:
     allowed-origins: http://localhost

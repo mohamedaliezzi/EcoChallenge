@@ -47,4 +47,11 @@ public class ChallengeRepository {
             Date.valueOf(c.getStartDate()), Date.valueOf(c.getEndDate()), c.getStatus(), id);
     }
     public void delete(Long id){ jdbc.update("DELETE FROM challenges WHERE id=?", id); }
+
+    public int countParticipations(Long challengeId){
+        Integer n = jdbc.queryForObject("SELECT COUNT(*) FROM participations WHERE challenge_id=?", Integer.class, challengeId);
+        return n == null ? 0 : n;
+    }
+
+    public void archive(Long id){ jdbc.update("UPDATE challenges SET status='ARCHIVED' WHERE id=?", id); }
 }

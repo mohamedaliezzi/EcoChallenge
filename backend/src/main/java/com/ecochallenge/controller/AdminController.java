@@ -1,31 +1,45 @@
 package com.ecochallenge.controller;
-import com.ecochallenge.repository.*;
-import org.springframework.jdbc.core.JdbcTemplate;
+
+import com.ecochallenge.service.AdminService;
+import com.ecochallenge.util.PaginationUtil;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import java.util.*;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
-@RequestMapping("/api/admin")
 public class AdminController {
-    private final JdbcTemplate jdbc;
-    private final AuditLogRepository auditLogRepository;
-    public AdminController(JdbcTemplate jdbc, AuditLogRepository auditLogRepository){ this.jdbc=jdbc; this.auditLogRepository=auditLogRepository; }
+    private final AdminService adminService;
 
-    @GetMapping("/dashboard")
-    public Map<String,Object> dashboard(){
-        Map<String,Object> m = new LinkedHashMap<>();
-        m.put("users", jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class));
-        m.put("challenges", jdbc.queryForObject("SELECT COUNT(*) FROM challenges", Integer.class));
-        m.put("participations", jdbc.queryForObject("SELECT COUNT(*) FROM participations", Integer.class));
-        m.put("pendingParticipations", jdbc.queryForObject("SELECT COUNT(*) FROM participations WHERE status='PENDING'", Integer.class));
-        m.put("approvedParticipations", jdbc.queryForObject("SELECT COUNT(*) FROM participations WHERE status='APPROVED'", Integer.class));
-        m.put("rejectedParticipations", jdbc.queryForObject("SELECT COUNT(*) FROM participations WHERE status='REJECTED'", Integer.class));
-        m.put("pointsDistributed", jdbc.queryForObject("SELECT COALESCE(SUM(amount),0) FROM point_transactions WHERE type='EARN'", Integer.class));
-        m.put("byCategory", jdbc.queryForList("SELECT c.name as category, COUNT(p.id) as participations FROM categories c LEFT JOIN challenges ch ON ch.category_id=c.id LEFT JOIN participations p ON p.challenge_id=ch.id GROUP BY c.id,c.name ORDER BY participations DESC"));
-        m.put("recentParticipations", jdbc.queryForList("SELECT p.id,p.status,p.submitted_at,u.full_name as user_name,ch.title as challenge_title FROM participations p JOIN users u ON u.id=p.user_id JOIN challenges ch ON ch.id=p.challenge_id ORDER BY p.submitted_at DESC LIMIT 10"));
-        return m;
+    public AdminController(AdminService adminService) { this.adminService = adminService; }
+
+    private static final Map<String, String> AUDIT_SORT = Map.of("id", "id", "action", "action", "created_at", "created_at");
+
+    @GetMapping({"/api/admin/dashboard", "/api/v1/admin/dashboard"})
+    @PreAuthorize("hasAnyRole('ADMIN','MODERATOR')")
+    public Map<String, Object> dashboard() { return adminService.dashboard(); }
+
+    @GetMapping({"/api/admin/analytics", "/api/v1/admin/analytics"})
+    @PreAuthorize("hasAnyRole('ADMIN','MODERATOR')")
+    public Map<String, Object> analytics(@RequestParam(name = "period", required = false, defaultValue = "all") String period) {
+        return adminService.analytics(period);
     }
 
-    @GetMapping("/audit-logs")
-    public List<Map<String,Object>> audit(){ return auditLogRepository.findRecent(200); }
+    @GetMapping({"/api/admin/audit-logs", "/api/v1/admin/audit-logs", "/api/v1/admin/audit"})
+    @PreAuthorize("hasAnyRole('ADMIN','MODERATOR')")
+    public Object audit(@RequestParam(name = "limit", required = false, defaultValue = "200") int limit,
+                        @RequestParam(name = "page", required = false) Integer page,
+                        @RequestParam(name = "size", required = false) Integer size,
+                        @RequestParam(name = "sort", required = false) String sort,
+                        @RequestParam(name = "q", required = false) String q,
+                        @RequestParam(name = "entity", required = false) String entity,
+                        jakarta.servlet.http.HttpServletRequest request) {
+        List<Map<String, Object>> items = adminService.audit(Math.max(1, Math.min(1000, limit)), q, entity);
+        if (request.getRequestURI().startsWith("/api/v1/") || PaginationUtil.requested(page, size) || sort != null) {
+            PaginationUtil.Spec spec = PaginationUtil.parse(page, size, sort, AUDIT_SORT, "id", "desc");
+            return PaginationUtil.paginateMaps(items, spec, AUDIT_SORT);
+        }
+        return items;
+    }
 }
