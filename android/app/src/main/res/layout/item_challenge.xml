@@ -1,10 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp" app:cardCornerRadius="14dp" app:cardElevation="2dp" app:cardBackgroundColor="@color/surface">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-        <TextView android:id="@+id/tvTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/green_dark" />
-        <TextView android:id="@+id/tvDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/muted" android:maxLines="2" android:layout_marginTop="4dp" />
-        <TextView android:id="@+id/tvMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/green" android:textSize="13sp" android:layout_marginTop="8dp" />
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Eco.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    app:contentPadding="0dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <FrameLayout
+            android:id="@+id/challengeCover"
+            android:layout_width="match_parent"
+            android:layout_height="104dp">
+            <ImageView
+                android:id="@+id/challengeImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_leaf"
+                android:visibility="gone"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/challengeIcon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_leaf"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="16dp"
+                android:layout_marginBottom="14dp"
+                android:padding="10dp"
+                android:background="@drawable/bg_cover_icon"
+                app:tint="@color/emerald_mint"
+                android:contentDescription="@null" />
+
+            <ImageButton
+                android:id="@+id/challengeFavorite"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_favorite"
+                android:contentDescription="@string/cd_favorite"
+                android:layout_gravity="top|end"
+                app:tint="@color/emerald_ivory"
+                android:layout_marginEnd="4dp"
+                android:layout_marginTop="4dp" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView
+                android:id="@+id/challengeCategory"
+                style="@style/Widget.Eco.Text.Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/colorAccent" />
+
+            <TextView
+                android:id="@+id/challengeTitle"
+                style="@style/Widget.Eco.Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:layout_marginTop="2dp"
+                android:maxLines="2" />
+
+            <TextView
+                android:id="@+id/challengeDescription"
+                style="@style/Widget.Eco.Text.Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:layout_marginTop="4dp"
+                android:maxLines="2"
+                android:textSize="14sp" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="8dp">
+                <TextView
+                    android:id="@+id/challengePoints"
+                    style="@style/Widget.Eco.Text.Strong"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorGold"
+                    app:drawableStartCompat="@drawable/ic_star_small"
+                    app:drawableTint="@color/colorGold"
+                    android:drawablePadding="6dp" />
+
+                <TextView
+                    android:id="@+id/challengeDifficulty"
+                    style="@style/Widget.Eco.Text.Tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:drawableTint="@color/colorTextSecondary" />
+
+                <TextView
+                    android:id="@+id/challengeDeadline"
+                    style="@style/Widget.Eco.Text.Tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:drawableStartCompat="@drawable/ic_clock_small"
+                    app:drawableTint="@color/colorTextSecondary" />
+            </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

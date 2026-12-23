@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Eco.Text.Strong"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/touch_target"
+    android:background="?attr/selectableItemBackground"
+    android:drawablePadding="@dimen/space_md"
+    android:ellipsize="middle"
+    android:gravity="center_vertical"
+    android:singleLine="true"
+    app:drawableEndCompat="@drawable/ic_close"
+    app:drawableStartCompat="@drawable/ic_file"
+    app:drawableTint="@color/colorTextSecondary" />

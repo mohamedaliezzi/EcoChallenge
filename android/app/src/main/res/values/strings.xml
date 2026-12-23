@@ -1,18 +1,431 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">EcoChallenge</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_explore">Explorer</string>
+    <string name="nav_community">Communauté</string>
+    <string name="nav_impact">Impact</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome">Rejoignez le mouvement écologique</string>
+    <string name="auth_subtitle">Des défis concrets, des points réels et un impact mesuré.</string>
     <string name="login">Connexion</string>
     <string name="register">Inscription</string>
-    <string name="email">Email</string>
+    <string name="login_tab">Se connecter</string>
+    <string name="register_tab">Créer un compte</string>
+    <string name="email">Adresse e-mail</string>
     <string name="password">Mot de passe</string>
     <string name="full_name">Nom complet</string>
-    <string name="challenges">Défis</string>
-    <string name="home">Accueil</string>
-    <string name="profile">Profil</string>
-    <string name="leaderboard">Classement</string>
-    <string name="teams">Équipes</string>
-    <string name="notifications">Notifications</string>
+    <string name="city">Ville</string>
+    <string name="confirm_password">Confirmer le mot de passe</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="forgot_password_hint">Utilisez la réinitialisation sur le portail ou contactez un administrateur.</string>
+    <string name="auth_invalid_email">Saisissez une adresse e-mail valide.</string>
+    <string name="auth_password_length">Le mot de passe doit contenir au moins 8 caractères.</string>
+    <string name="auth_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="auth_name_required">Saisissez votre nom complet.</string>
+    <string name="auth_login_success">Bienvenue dans EcoChallenge</string>
+    <string name="auth_register_success">Compte créé, bienvenue !</string>
+    <string name="logout">Se déconnecter</string>
+    <string name="logout_confirm">Voulez-vous vraiment vous déconnecter ?</string>
+
+    <!-- États UI -->
+    <string name="loading">Chargement…</string>
+    <string name="working">Opération en cours…</string>
+    <string name="retry">Réessayer</string>
+    <string name="empty_title">Rien à afficher pour le moment</string>
+    <string name="emptyChallenges">Aucun défi ne correspond à vos filtres.</string>
+    <string name="emptyParticipations">Vous n\'avez pas encore envoyé de preuve.</string>
+    <string name="emptyTeams">Aucune équipe disponible.</string>
+    <string name="emptyLeaderboard">Le classement est encore vide.</string>
+    <string name="emptyNotifications">Aucune notification.</string>
+    <string name="emptyRewards">Aucune récompense disponible.</string>
+    <string name="emptyMissions">Aucune mission active.</string>
+    <string name="emptyImpact">Aucun impact validé n\'est encore calculé pour votre compte.</string>
+    <string name="emptyBadges">Vous n\'avez pas encore obtenu de badge.</string>
+    <string name="error_server">Le serveur a rencontré une erreur. Veuillez réessayer.</string>
+    <string name="error_network">Impossible de joindre le serveur. Vérifiez votre connexion.</string>
+    <string name="error_offline">Aucune connexion Internet détectée.</string>
+    <string name="error_session_expired">Votre session a expiré. Veuillez vous reconnecter.</string>
+    <string name="error_forbidden">Accès refusé pour ce compte.</string>
+    <string name="error_not_found">Élément introuvable ou indisponible.</string>
+    <string name="error_rate_limit">Trop de tentatives. Patientez avant de réessayer.</string>
+    <string name="error_generic">Une erreur est survenue. Veuillez réessayer.</string>
+    <string name="error_empty_response">Réponse vide du serveur. Veuillez réessayer.</string>
+    <string name="error_invalid_credentials">E-mail ou mot de passe incorrect.</string>
+    <string name="error_email_in_use">Cette adresse e-mail est déjà utilisée.</string>
+    <string name="error_validation">Vérifiez les informations saisies.</string>
+    <string name="error_file_type">Format non autorisé. Formats acceptés : JPEG, PNG, GIF, WEBP, PDF.</string>
+    <string name="error_file_size">Le fichier dépasse la limite de 5 Mo.</string>
+    <string name="error_file_empty">Le fichier est vide ou illisible.</string>
+    <string name="error_upload">Envoi de la preuve impossible. Vous pouvez réessayer.</string>
+    <string name="offline_banner">Mode hors ligne — vérifiez votre connexion</string>
+
+    <!-- Commun -->
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="close">Fermer</string>
+    <string name="back">Retour</string>
+    <string name="search">Rechercher un défi…</string>
+    <string name="all">Tous</string>
+    <string name="points">Points</string>
+    <string name="points_value">%1$d points</string>
+    <string name="xp">XP</string>
+    <string name="level">Niveau</string>
+    <string name="next_level">Prochain niveau</string>
+    <string name="streak">Série</string>
+    <string name="days">jours</string>
     <string name="submit">Soumettre</string>
     <string name="add_proof">Ajouter une preuve</string>
-    <string name="loading">Chargement…</string>
+    <string name="remove_proof">Retirer</string>
+    <string name="proof_helper">JPEG, PNG, GIF, WEBP ou PDF · 5 Mo maximum par fichier</string>
+    <string name="description">Description de votre preuve</string>
+    <string name="description_hint">Décrivez brièvement ce que vous avez accompli</string>
+    <string name="see_all">Voir tout</string>
+    <string name="period_all">Global</string>
+    <string name="period_week">Cette semaine</string>
+    <string name="period_month">Ce mois</string>
+    <string name="rank">Rang</string>
+    <string name="you">Vous</string>
+    <string name="not_available">Non disponible</string>
+    <string name="updated">Mis à jour</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Bonjour, %1$s</string>
+    <string name="home_section_activity">Activité récente</string>
+    <string name="home_section_missions">Missions en cours</string>
+    <string name="home_section_challenge">Défi à relever</string>
+    <string name="home_section_gamification">Votre progression</string>
+    <string name="home_points_caption">Points dépensables</string>
+    <string name="home_xp_caption">Expérience de niveau</string>
+    <string name="home_quick_explore">Explorer les défis</string>
+    <string name="home_quick_impact">Voir mon impact</string>
+    <string name="home_quick_rewards">Récompenses</string>
+    <string name="home_quick_notifications">Notifications</string>
+    <string name="home_notification_count">%1$d non lue(s)</string>
+    <string name="home_mission_progress">%1$d / %2$d</string>
+    <string name="home_xp_progress">%1$d / %2$d XP</string>
+    <string name="home_no_next_level">Niveau maximal atteint</string>
+    <string name="home_badges_count">%1$d badge(s)</string>
+
+    <!-- Challenges / Explore -->
+    <string name="challenges_title">Explorer les défis</string>
+    <string name="challenge_detail">Détail du défi</string>
+    <string name="challenge_instructions">Consignes</string>
+    <string name="challenge_period">Période</string>
+    <string name="challenge_difficulty">Difficulté</string>
+    <string name="challenge_category">Catégorie</string>
+    <string name="difficulty_easy">Facile</string>
+    <string name="difficulty_medium">Intermédiaire</string>
+    <string name="difficulty_hard">Difficile</string>
+    <string name="status_active">Actif</string>
+    <string name="status_draft">Brouillon</string>
+    <string name="status_inactive">Inactif</string>
+    <string name="status_archived">Archivé</string>
+    <string name="filter_category">Catégorie</string>
+    <string name="filter_difficulty">Difficulté</string>
+    <string name="filter_status">Statut</string>
+    <string name="filter_reset">Réinitialiser les filtres</string>
+    <string name="favorites">Favoris</string>
+    <string name="add_favorite">Ajouter aux favoris</string>
+    <string name="remove_favorite">Retirer des favoris</string>
+    <string name="participate">Participer</string>
+    <string name="participation_history">Mes participations</string>
+    <string name="challenge_media">Galerie du défi</string>
+    <string name="no_media">Aucune ressource pour ce défi.</string>
+    <string name="evidence_sent">Preuve envoyée pour modération</string>
+    <string name="proof_form_title">Envoyer votre preuve</string>
+    <string name="proof_notes">Le serveur vérifie votre éligibilité, les dates et le format du fichier avant validation.</string>
+    <string name="proof_max_files">3 fichiers maximum</string>
+
+    <!-- Participations -->
+    <string name="status_pending">En attente</string>
+    <string name="status_approved">Approuvée</string>
+    <string name="status_rejected">Refusée</string>
+    <string name="status_unknown">Statut inconnu</string>
+    <string name="points_awarded">Points accordés : %1$d</string>
+    <string name="submitted_at">Envoyée le %1$s</string>
+    <string name="reviewed_at">Vérifiée le %1$s</string>
+    <string name="view_evidence">Voir la preuve</string>
+    <string name="evidence_download_error">La preuve est introuvable ou inaccessible.</string>
+    <string name="open_file">Ouvrir le fichier</string>
+
+    <!-- Community -->
+    <string name="community_title">Communauté</string>
+    <string name="community_leaderboard">Classement des participants</string>
+    <string name="community_teams">Équipes</string>
+    <string name="community_team_leaderboard">Classement des équipes</string>
+    <string name="your_position">Votre position : %1$d</string>
+    <string name="create_team">Créer une équipe</string>
+    <string name="team_name">Nom de l\'équipe</string>
+    <string name="team_description">Description</string>
+    <string name="team_owner">Créée par %1$s</string>
+    <string name="team_members">Membres</string>
+    <string name="join_team">Rejoindre l\'équipe</string>
+    <string name="leave_team">Quitter l\'équipe</string>
+    <string name="team_created">Équipe créée</string>
+    <string name="team_joined">Vous avez rejoint l\'équipe</string>
+    <string name="team_left">Vous avez quitté l\'équipe</string>
+    <string name="team_only_one">Vous appartenez déjà à une équipe ; quittez-la avant d\'en rejoindre une autre.</string>
+    <string name="invitations">Invitations</string>
+    <string name="invitation_accept">Accepter</string>
+    <string name="invitation_decline">Refuser</string>
+    <string name="invitation_none">Aucune invitation en attente.</string>
+
+    <!-- Impact -->
+    <string name="impact_title">Mon impact écologique</string>
+    <string name="impact_summary">Indicateurs validés</string>
+    <string name="impact_history">Historique des calculs</string>
+    <string name="impact_explanation">Chaque valeur provient d\'un facteur documenté et versionné par le serveur. Aucun chiffre n\'est estimé côté application.</string>
+    <string name="impact_calculated_count">%1$d calcul(s) validé(s)</string>
+    <string name="impact_factor_version">Facteur v%1$d</string>
+    <string name="impact_source">Source : %1$s</string>
+    <string name="impact_quantity">Quantité : %1$s %2$s</string>
+
+    <!-- Gamification -->
+    <string name="gamification_title">Progression</string>
+    <string name="gamification_badges">Badges obtenus</string>
+    <string name="gamification_catalogue">Catalogue des badges</string>
+    <string name="gamification_missions">Missions</string>
+    <string name="gamification_seasons">Saisons</string>
+    <string name="gamification_xp_history">Historique XP</string>
+    <string name="mission_completed">Terminée</string>
+    <string name="mission_in_progress">En cours</string>
+    <string name="gamification_stats">Mes statistiques</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Mon profil</string>
+    <string name="profile_edit">Modifier le profil</string>
+    <string name="profile_bio">Biographie</string>
+    <string name="profile_avatar_url">URL de l\'avatar</string>
+    <string name="profile_saved">Profil mis à jour</string>
+    <string name="profile_change_password">Changer le mot de passe</string>
+    <string name="current_password">Mot de passe actuel</string>
+    <string name="new_password">Nouveau mot de passe</string>
+    <string name="password_changed">Mot de passe modifié</string>
+    <string name="settings">Paramètres</string>
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_dark_mode">Mode sombre</string>
+    <string name="settings_light_mode">Mode clair</string>
+    <string name="settings_theme_hint">Le mode sombre est activé par défaut.</string>
+    <string name="settings_server">Adresse du serveur</string>
+    <string name="settings_server_hint">https://votre-domaine/ (debug : http://10.0.2.2:8080/)</string>
+    <string name="settings_server_saved">Adresse enregistrée ; redémarrez l\'application pour l\'appliquer.</string>
+    <string name="settings_notifications">Préférences de notification</string>
+    <string name="settings_in_app_notifications">Notifications dans l\'application</string>
+    <string name="settings_email_notifications">Notifications par e-mail</string>
+    <string name="settings_push_consent">Consentement aux notifications push</string>
+    <string name="settings_push_note">La livraison push n\'est pas encore active sur ce serveur.</string>
+    <string name="settings_preferences_saved">Préférences enregistrées</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_version">EcoChallenge %1$s</string>
+
+    <!-- Rewards -->
+    <string name="rewards_title">Récompenses</string>
+    <string name="rewards_catalogue">Catalogue</string>
+    <string name="rewards_mine">Mes récompenses</string>
+    <string name="rewards_cost">%1$d points</string>
+    <string name="rewards_stock">Stock : %1$d</string>
+    <string name="rewards_out_of_stock">Épuisé</string>
+    <string name="rewards_redeem">Échanger</string>
+    <string name="rewards_confirm">Échanger %1$s contre cette récompense ?</string>
+    <string name="rewards_redeemed">Échange confirmé. Il vous reste %1$s.</string>
+    <string name="rewards_insufficient_points">Points insuffisants pour cette récompense.</string>
+    <string name="rewards_points_spent">%1$d points dépensés</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_mark_read">Marquer comme lue</string>
+    <string name="notifications_mark_all_read">Tout marquer comme lu</string>
+    <string name="notifications_unread_only">Non lues uniquement</string>
+    <string name="notifications_preferences">Préférences</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_add_proof">Ajouter une preuve</string>
+    <string name="cd_navigation">Navigation principale</string>
+    <string name="cd_favorite">Favori</string>
+    <string name="cd_progress">Progression</string>
+
+    <!-- Formats et délais -->
+    <string name="deadline_over">Terminé</string>
+    <string name="deadline_today">Dernier jour</string>
+    <string name="deadline_date">Jusqu\'au %1$s</string>
+    <string name="later">Plus tard</string>
+    <string name="edit">Modifier</string>
+    <string name="see_detail">Voir le détail</string>
+    <string name="all_feminine">Toutes</string>
+    <string name="xp_gain">+%1$d XP</string>
+    <string name="xp_value">%1$s XP</string>
+    <string name="level_number">Niveau %1$d</string>
+    <string name="level_next">Encore %1$s XP avant : %2$s</string>
+    <string name="history">Historique</string>
+    <string name="badges">Badges</string>
+
+    <!-- États -->
+    <string name="error_title">Le chargement a échoué</string>
+    <string name="error_title_offline">Serveur injoignable</string>
+    <string name="error_network_server">Impossible de joindre le serveur. Vérifiez votre connexion ou l\'adresse du serveur.</string>
+    <string name="error_account_disabled">Ce compte est désactivé. Contactez un administrateur.</string>
+    <string name="error_already_participated">Vous avez déjà envoyé une participation pour ce défi.</string>
+    <string name="error_challenge_closed">Ce défi n\'accepte plus de preuves.</string>
+    <string name="error_out_of_stock">Cette récompense est épuisée.</string>
+    <string name="error_team_name_taken">Une équipe porte déjà ce nom.</string>
+    <string name="error_invitee_in_team">Appartient déjà à une équipe</string>
+    <string name="error_not_member">Vous ne faites pas partie de cette équipe.</string>
+    <string name="error_owner_cannot_leave">Le responsable ne peut pas quitter une équipe qui a encore des membres.</string>
+    <string name="error_invitation_exists">Cette personne a déjà une invitation en attente.</string>
+    <string name="error_invitation_answered">Vous avez déjà répondu à cette invitation.</string>
+    <string name="error_invite_self">Vous ne pouvez pas vous inviter vous-même.</string>
+    <string name="error_old_password">Le mot de passe actuel est incorrect.</string>
+    <string name="error_same_password">Choisissez un mot de passe différent de l\'actuel.</string>
+    <string name="empty_filter">Aucune participation avec ce statut.</string>
+
+    <!-- Découverte -->
+    <string name="onboarding_act_title">Un geste, une preuve</string>
+    <string name="onboarding_act_text">Choisissez un défi, agissez près de chez vous et envoyez une photo. Un modérateur vérifie chaque preuve.</string>
+    <string name="onboarding_grow_title">Votre feuille grandit</string>
+    <string name="onboarding_grow_text">Chaque action validée rapporte des points et de l\'expérience, et débloque missions, badges et récompenses.</string>
+    <string name="onboarding_measure_title">Un impact mesuré</string>
+    <string name="onboarding_measure_text">Vos chiffres viennent de facteurs documentés. Sans source, rien n\'est affiché.</string>
+    <string name="onboarding_next">Continuer</string>
+    <string name="onboarding_start">Commencer</string>
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_page">Page %1$d sur %2$d</string>
+
+    <!-- Connexion -->
+    <string name="register_action">Créer mon compte</string>
+    <string name="city_optional">Ville (facultatif)</string>
+    <string name="auth_password_help">8 caractères minimum</string>
+    <string name="auth_password_required">Saisissez votre mot de passe.</string>
+    <string name="password_change_note">Vos autres appareils seront déconnectés.</string>
+
+    <!-- Accueil -->
+    <string name="home_streak_caption">Jours de suite</string>
+    <string name="home_challenge_action">Relever le défi</string>
+    <string name="home_section_impact">Votre impact</string>
+    <string name="home_impact_none">Pas encore d\'impact calculé</string>
+    <string name="home_impact_none_caption">Il apparaît après la validation d\'une action dont le facteur est documenté.</string>
+    <string name="home_reward_obtained">Obtenue le %1$s</string>
+    <string name="cd_notifications_unread">Notifications, %1$d non lues</string>
+
+    <!-- Défis -->
+    <string name="filter_ending_soon">Bientôt terminés</string>
+    <string name="challenge_period_value">Du %1$s au %2$s</string>
+    <string name="challenge_impact">Impact prévu : %1$s · %2$s. Source : %3$s</string>
+    <string name="challenge_closed_notice">Ce défi n\'est pas ouvert aux participations aujourd\'hui.</string>
+    <string name="proof_take_photo">Prendre une photo</string>
+    <string name="proof_pick_file">Choisir un fichier</string>
+    <string name="proof_default_name">preuve</string>
+    <string name="proof_no_camera">Aucune application photo sur cet appareil.</string>
+    <string name="proof_remove_named">Retirer %1$s</string>
+    <string name="proof_required">Ajoutez au moins une photo ou un fichier.</string>
+    <string name="proof_resubmit">Envoyer une nouvelle preuve</string>
+    <string name="proof_sending">Envoi en cours…</string>
+    <string name="review_comment">Message du modérateur : %1$s</string>
+    <string name="status_pending_help">Un modérateur va examiner votre preuve. Vous recevrez une notification.</string>
+    <string name="status_approved_help">Bravo ! Vous avez gagné %1$s.</string>
+    <string name="status_rejected_help">Vous pouvez envoyer une nouvelle preuve ci-dessous.</string>
+    <string name="status_rejected_closed">Le défi est terminé : il n\'est plus possible d\'envoyer une nouvelle preuve.</string>
+    <string name="evidence_opening">Ouverture du fichier…</string>
+    <string name="no_viewer">Aucune application ne peut ouvrir ce fichier.</string>
+
+    <!-- Communauté -->
+    <string name="community_ranking_tab">Classement</string>
+    <string name="your_position_points">Vous êtes à la place %1$d avec %2$s</string>
+    <string name="your_position_outside">Vous n\'apparaissez pas encore dans ce classement</string>
+    <string name="team_mine">Mon équipe</string>
+    <string name="team_none_title">Agissez à plusieurs</string>
+    <string name="team_none_message">Créez votre équipe ou rejoignez-en une dans la liste.</string>
+    <string name="team_detail">Équipe</string>
+    <string name="team_name_required">Donnez un nom à l\'équipe.</string>
+    <string name="team_role_owner">Responsable</string>
+    <string name="team_role_member">Membre</string>
+    <string name="team_invite">Inviter une personne</string>
+    <string name="team_delete">Dissoudre l\'équipe</string>
+    <string name="team_delete_confirm">Vous êtes la dernière personne de l\'équipe : elle sera supprimée définitivement.</string>
+    <string name="team_leave_confirm">Vous pourrez en rejoindre une autre ensuite.</string>
+    <string name="invite_search_hint">Nom de la personne</string>
+    <string name="invite_search_help">Saisissez au moins 2 caractères.</string>
+    <string name="invite_sent">Invitation envoyée à %1$s.</string>
+    <string name="invitation_from">Invitation de %1$s · %2$s</string>
+    <string name="invitation_title">Rejoindre %1$s ?</string>
+    <string name="invitation_message">Vous ne pouvez appartenir qu\'à une seule équipe à la fois.</string>
+    <string name="invitation_declined">Invitation refusée</string>
+
+    <!-- Impact -->
+    <string name="impact_rings_caption">Chaque cerne représente une action validée</string>
+    <string name="impact_none_title">Aucun impact sur cette période</string>
+    <string name="impact_none_message">Un chiffre apparaît quand une action est validée et que son facteur est documenté.</string>
+    <string name="impact_formula">Quantité %1$s × facteur %2$s = %3$s</string>
+    <string name="period_year">Cette année</string>
+
+    <!-- Progression -->
+    <string name="season_displayed">Affichée</string>
+    <string name="seasons_empty_title">Pas de saison en cours</string>
+    <string name="seasons_empty">Les saisons ouvertes par les organisateurs apparaîtront ici.</string>
+    <string name="history_empty">Vos points et votre expérience apparaîtront après votre première action validée.</string>
+    <string name="badge_earned_on">Obtenu le %1$s</string>
+    <string name="mission_completed_on">Terminée le %1$s</string>
+    <string name="mission_starts">Commence le %1$s</string>
+
+    <!-- Profil et paramètres -->
+    <string name="profile_stat_approved">Actions validées</string>
+    <string name="profile_avatar_help">Adresse https d\'une image</string>
+    <string name="profile_avatar_invalid">Cette adresse d\'image n\'est pas valide.</string>
+    <string name="settings_security">Sécurité</string>
+    <string name="settings_connection">Connexion au serveur</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_language_value">Français</string>
+    <string name="settings_privacy">Confidentialité</string>
+    <string name="settings_privacy_text">Votre nom, votre ville et vos points sont visibles dans les classements et les équipes. Votre adresse e-mail ne l\'est pas. Seuls vous et les modérateurs pouvez consulter vos preuves. La session est chiffrée sur cet appareil et effacée à la déconnexion.</string>
+    <string name="settings_preferences_unavailable">Préférences indisponibles : %1$s Touchez pour réessayer.</string>
+    <string name="settings_server_short">Serveur</string>
+    <string name="settings_server_default">Par défaut</string>
+    <string name="settings_server_https">Utilisez une adresse https.</string>
+    <string name="settings_server_invalid">Cette adresse n\'est pas valide.</string>
+
+    <!-- Récompenses -->
+    <string name="rewards_balance">Solde disponible</string>
+    <string name="rewards_balance_note">Échanger une récompense dépense des points, jamais votre expérience.</string>
+    <string name="rewards_mine_empty">Vous n\'avez pas encore échangé de points.</string>
+    <string name="rewards_confirm_balance">Cet échange coûte %1$s. Il vous restera %2$s.</string>
+    <string name="rewards_missing">Il vous manque %1$s</string>
+    <string name="rewards_unlimited">Stock illimité</string>
+
+    <!-- Notifications -->
+    <string name="notification_new">Nouveau</string>
+    <string name="notifications_empty_title">Tout est à jour</string>
+    <string name="notifications_all_read">Vous avez tout lu.</string>
+
+    <!-- Pluriels -->
+    <plurals name="points_count">
+        <item quantity="one">%1$s point</item>
+        <item quantity="other">%1$s points</item>
+    </plurals>
+    <plurals name="deadline_days">
+        <item quantity="one">Plus que %1$d jour</item>
+        <item quantity="other">Plus que %1$d jours</item>
+    </plurals>
+    <plurals name="explore_count">
+        <item quantity="one">%1$d défi ouvert</item>
+        <item quantity="other">%1$d défis ouverts</item>
+    </plurals>
+    <plurals name="home_impact_caption">
+        <item quantity="one">%1$d calcul validé</item>
+        <item quantity="other">%1$d calculs validés</item>
+    </plurals>
+    <plurals name="impact_actions">
+        <item quantity="one">action validée</item>
+        <item quantity="other">actions validées</item>
+    </plurals>
+    <plurals name="invite_results">
+        <item quantity="one">%1$d personne trouvée</item>
+        <item quantity="other">%1$d personnes trouvées</item>
+    </plurals>
+    <plurals name="team_members_count">
+        <item quantity="one">%1$d membre</item>
+        <item quantity="other">%1$d membres</item>
+    </plurals>
 </resources>
