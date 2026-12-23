@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Eco.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top">
+            <ImageView
+                android:id="@+id/itemIcon"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_clock"
+                android:background="@drawable/bg_icon_round"
+                android:padding="11dp"
+                app:tint="@color/colorAccent"
+                android:contentDescription="@null" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp">
+                <TextView
+                    android:id="@+id/itemTitle"
+                    style="@style/Widget.Eco.Text.Strong"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/itemDates"
+                    style="@style/Widget.Eco.Text.Muted"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/itemStatus"
+                style="@style/Widget.Eco.Text.Tag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:drawableTint="@color/colorTextSecondary" />
+
+            <TextView
+                android:id="@+id/itemPoints"
+                style="@style/Widget.Eco.Text.Strong"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/colorGold"
+                android:textAlignment="viewEnd" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/itemComment"
+            style="@style/Widget.Eco.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_icon_round" />
+
+        <LinearLayout
+            android:id="@+id/itemActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/itemEvidence"
+                style="@style/Widget.Eco.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/view_evidence"
+                android:layout_weight="1"
+                app:icon="@drawable/ic_file" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/itemRetry"
+                style="@style/Widget.Eco.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="@string/proof_resubmit"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

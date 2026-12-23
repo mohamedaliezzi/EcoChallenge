@@ -37,6 +37,40 @@ public class UserRepository {
     }
     public List<User> findAll(){ return jdbc.query("SELECT * FROM users ORDER BY id DESC", mapper); }
 
+    /** Liste administrative avec recherche et filtres, sans exposer le hash. */
+    public List<Map<String,Object>> findAllForAdmin(String q, Boolean enabled, String role){
+        StringBuilder sql = new StringBuilder("SELECT u.id,u.full_name,u.email,u.bio,u.avatar_url,u.city,u.total_points,u.enabled,u.created_at " +
+                "FROM users u WHERE 1=1");
+        List<Object> args = new java.util.ArrayList<>();
+        if(q != null && !q.isBlank()){ sql.append(" AND (LOWER(u.full_name) LIKE ? OR LOWER(u.email) LIKE ?)"); String like="%"+q.toLowerCase()+"%"; args.add(like); args.add(like); }
+        if(enabled != null){ sql.append(" AND u.enabled=?"); args.add(enabled); }
+        if(role != null && !role.isBlank()){ sql.append(" AND EXISTS (SELECT 1 FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=u.id AND r.name=?)"); args.add(role); }
+        sql.append(" ORDER BY u.id DESC LIMIT 500");
+        return jdbc.queryForList(sql.toString(), args.toArray());
+    }
+
+    /** Recherche de participants à inviter : aucune donnée de contact exposée. */
+    public List<Map<String,Object>> searchPublic(String q, Long excludedUserId, int limit){
+        String escaped = q.toLowerCase().replace("!", "!!").replace("%", "!%").replace("_", "!_");
+        return jdbc.queryForList("SELECT u.id, u.full_name, u.city, " +
+                "EXISTS(SELECT 1 FROM team_members tm WHERE tm.user_id=u.id) AS in_team " +
+                "FROM users u WHERE u.enabled=TRUE AND u.id<>? AND LOWER(u.full_name) LIKE ? ESCAPE '!' " +
+                "ORDER BY u.full_name, u.id LIMIT ?", excludedUserId, "%" + escaped + "%", limit);
+    }
+
+    public int setEnabled(Long id, boolean enabled){ return jdbc.update("UPDATE users SET enabled=? WHERE id=?", enabled, id); }
+
+    public int updatePassword(Long id, String hash){ return jdbc.update("UPDATE users SET password_hash=? WHERE id=?", hash, id); }
+
+    public int removeRole(Long userId, String roleName){
+        return jdbc.update("DELETE ur FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? AND r.name=?", userId, roleName);
+    }
+
+    public void replaceRole(Long userId, String roleName){
+        jdbc.update("DELETE ur FROM user_roles ur JOIN roles r ON r.id=ur.role_id WHERE ur.user_id=? AND r.name IN ('PARTICIPANT','MODERATOR','ADMIN')", userId);
+        addRole(userId, roleName);
+    }
+
     public Long create(User u){
         KeyHolder kh = new GeneratedKeyHolder();
         jdbc.update(con -> {

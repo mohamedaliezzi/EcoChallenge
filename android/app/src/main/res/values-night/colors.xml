@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sémantique mode sombre (par défaut) -->
+    <color name="colorBackground">@color/emerald_dark</color>
+    <color name="colorSurface">@color/emerald_surface</color>
+    <color name="colorSurfaceAlt">#16352B</color>
+    <color name="colorBorder">#26493C</color>
+    <color name="colorPrimary">@color/emerald_forest</color>
+    <color name="colorPrimaryDark">@color/emerald_dark</color>
+    <color name="colorButtonPrimary">@color/emerald_mint</color>
+    <color name="colorOnButtonPrimary">@color/emerald_dark</color>
+    <color name="colorAccent">@color/emerald_mint</color>
+    <color name="colorTextPrimary">@color/emerald_ivory</color>
+    <color name="colorTextSecondary">@color/emerald_muted</color>
+    <color name="colorMint">@color/emerald_mint</color>
+    <color name="colorGold">@color/emerald_gold</color>
+    <color name="colorSuccess">@color/emerald_mint</color>
+    <color name="colorWarning">@color/emerald_gold</color>
+    <color name="colorError">#F2A3A3</color>
+    <color name="colorOverlay">#99071C17</color>
+    <color name="colorNavBackground">@color/emerald_surface</color>
+    <color name="colorScrim">#66071C17</color>
+    <color name="colorHero">#0F3A2C</color>
+    <color name="colorHeroBorder">#235443</color>
+    <color name="colorOnHeroMuted">#A9C4B6</color>
+    <color name="colorHeroChip">#1B4E3D</color>
+    <color name="colorHeroTrack">#28574A</color>
+    <color name="colorBorderStrong">#3C6656</color>
+    <color name="colorTrack">#234438</color>
+    <color name="colorRipple">#26B6F0D2</color>
+    <color name="colorSnackbar">#1D4537</color>
+    <color name="colorGoldSurface">#2B2F1E</color>
+    <color name="colorErrorSurface">#33241F</color>
+    <color name="colorWarningSurface">#2B2F1E</color>
+</resources>

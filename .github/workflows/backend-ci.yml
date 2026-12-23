@@ -1,0 +1,74 @@
+name: Backend CI (Java 17 + MySQL 8 + Flyway)
+
+on:
+  push:
+    branches: [feature/backend, main]
+    paths:
+      - 'backend/**'
+      - 'database/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    branches: [feature/backend, main]
+    paths:
+      - 'backend/**'
+      - 'database/**'
+      - '.github/workflows/backend-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  backend-tests:
+    name: Maven clean test + verification Flyway
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: ecochallenge_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Attendre MySQL
+        run: |
+          for i in $(seq 1 30); do
+            if mysqladmin ping -h 127.0.0.1 -P 3306 -uroot -proot --silent; then exit 0; fi
+            sleep 2
+          done
+          echo "MySQL non disponible" >&2
+          exit 1
+
+      - name: Tests Maven (base de test isolée)
+        working-directory: backend
+        env:
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: mvn -B clean test
+
+      - name: Vérification Flyway (toutes les migrations appliquées sur base isolée)
+        run: |
+          MIGRATIONS=$(find backend/src/main/resources/db/migration -maxdepth 1 -name 'V*.sql' | wc -l)
+          APPLIED=$(mysql -h 127.0.0.1 -P 3306 -uroot -proot -N -B \
+            -e "SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1" \
+            ecochallenge_flyway_test)
+          echo "Migrations SQL: $MIGRATIONS, appliquées: $APPLIED"
+          test "$MIGRATIONS" -eq "$APPLIED"
+          mysql -h 127.0.0.1 -P 3306 -uroot -proot -e \
+            "SELECT version, description, success FROM ecochallenge_flyway_test.flyway_schema_history ORDER BY version"

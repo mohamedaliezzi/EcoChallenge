@@ -1,12 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="green">#1F8F5F</color>
-    <color name="green_dark">#166B47</color>
-    <color name="green_soft">#E9F7F1</color>
-    <color name="bg">#F5F8F7</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="text">#1F2D2A</color>
-    <color name="muted">#6B7C78</color>
-    <color name="border">#DBE7E2</color>
-    <color name="white">#FFFFFF</color>
+    <!-- Palette Premium Emerald (cahier §3) -->
+    <color name="emerald_dark">#071C17</color>
+    <color name="emerald_surface">#102820</color>
+    <color name="emerald_forest">#16865B</color>
+    <color name="emerald_mint">#B6F0D2</color>
+    <color name="emerald_gold">#C5A45A</color>
+    <color name="emerald_ivory">#F4F5EF</color>
+    <color name="emerald_ink">#17271D</color>
+    <color name="emerald_muted">#91A99B</color>
+
+    <!-- Sémantique mode clair (mode sombre surchargé dans values-night) -->
+    <color name="colorBackground">@color/emerald_ivory</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorSurfaceAlt">#E7EDE7</color>
+    <color name="colorBorder">#D4DDD5</color>
+    <color name="colorPrimary">@color/emerald_forest</color>
+    <color name="colorPrimaryDark">#0F6E4A</color>
+    <color name="colorButtonPrimary">#0F6E4A</color>
+    <color name="colorOnButtonPrimary">#FFFFFF</color>
+    <color name="colorAccent">@color/emerald_forest</color>
+    <color name="colorTextPrimary">@color/emerald_ink</color>
+    <color name="colorTextSecondary">#4A6355</color>
+    <color name="colorMint">#0F6E4A</color>
+    <color name="colorGold">#8A6A26</color>
+    <color name="colorSuccess">#0F6E4A</color>
+    <color name="colorWarning">#8A6100</color>
+    <color name="colorError">#B3261E</color>
+    <color name="colorOverlay">#6617271D</color>
+    <color name="colorNavBackground">#FFFFFF</color>
+    <color name="colorScrim">#3307141B</color>
+
+    <!-- Carte principale : toujours émeraude profond, donc textes clairs dans les deux thèmes -->
+    <color name="colorHero">#0B3D2E</color>
+    <color name="colorHeroBorder">#0B3D2E</color>
+    <color name="colorOnHero">@color/emerald_ivory</color>
+    <color name="colorOnHeroMuted">#B4CDBF</color>
+    <color name="colorHeroChip">#1F5141</color>
+    <color name="colorHeroTrack">#2A5C4B</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorBorderStrong">#A9BBAE</color>
+    <color name="colorTrack">#D9E3DA</color>
+    <color name="colorRipple">#220F6E4A</color>
+    <color name="colorSnackbar">#17352B</color>
+    <color name="colorNavBarSystem">@color/colorNavBackground</color>
+    <color name="colorGoldSurface">#F6EED9</color>
+    <color name="colorErrorSurface">#FBE9E7</color>
+    <color name="colorWarningSurface">#F8EFD6</color>
 </resources>

@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/colorBackground">
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/communityTabs"
+        style="@style/Widget.Eco.Tabs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/communityRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/communityScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/space_lg"
+                    android:paddingEnd="@dimen/space_lg"
+                    android:paddingTop="@dimen/space_sm"
+                    android:paddingBottom="@dimen/space_xxxl">
+                    <LinearLayout
+                        android:id="@+id/rankingSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:scrollbars="none"
+                            android:clipToPadding="false"
+                            android:paddingStart="0dp"
+                            android:paddingEnd="0dp">
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/periodChips"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                app:singleLine="true"
+                                app:chipSpacingHorizontal="8dp"
+                                app:singleSelection="true"
+                                app:selectionRequired="true">
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/periodAll"
+                                    style="@style/Widget.Eco.Chip"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/period_all"
+                                    android:checked="true" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/periodWeek"
+                                    style="@style/Widget.Eco.Chip"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/period_week" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/periodMonth"
+                                    style="@style/Widget.Eco.Chip"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/period_month" />
+                            </com.google.android.material.chip.ChipGroup>
+                        </HorizontalScrollView>
+
+                        <include
+                            android:id="@+id/podium"
+                            layout="@layout/view_podium"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp" />
+
+                        <TextView
+                            android:id="@+id/myPosition"
+                            style="@style/Widget.Eco.Text.Strong"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="14dp"
+                            android:gravity="center"
+                            android:background="@drawable/bg_icon_round" />
+
+                        <TextView
+                            style="@style/Widget.Eco.Text.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/community_leaderboard"
+                            android:layout_marginTop="24dp"
+                            android:accessibilityHeading="true" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/leaderboardRecycler"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:layout_marginTop="10dp" />
+
+                        <TextView
+                            style="@style/Widget.Eco.Text.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/community_team_leaderboard"
+                            android:layout_marginTop="24dp"
+                            android:accessibilityHeading="true" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/teamLeaderboardRecycler"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:layout_marginTop="10dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/teamsSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/myTeamCard"
+                            style="@style/Widget.Eco.Card.Hero"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true">
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <View
+                                    android:id="@+id/teamBackground"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:padding="20dp">
+                                    <TextView
+                                        android:id="@+id/myTeamLabel"
+                                        style="@style/Widget.Eco.Text.Muted"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/team_mine"
+                                        android:textColor="@color/colorOnHeroMuted" />
+
+                                    <TextView
+                                        android:id="@+id/myTeamName"
+                                        style="@style/Widget.Eco.Text.Headline"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="4dp"
+                                        android:textColor="@color/colorOnHero" />
+
+                                    <TextView
+                                        android:id="@+id/myTeamMeta"
+                                        style="@style/Widget.Eco.Text"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="6dp"
+                                        android:textColor="@color/colorOnHeroMuted" />
+                                </LinearLayout>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <LinearLayout
+                            android:id="@+id/noTeamBlock"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+                            <TextView
+                                style="@style/Widget.Eco.Text.Title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/team_none_title" />
+
+                            <TextView
+                                style="@style/Widget.Eco.Text.Muted"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/team_none_message"
+                                android:layout_marginTop="4dp" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCreateTeam"
+                                style="@style/Widget.Eco.Button"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/create_team"
+                                android:layout_marginTop="14dp"
+                                app:icon="@drawable/ic_users" />
+                        </LinearLayout>
+
+                        <TextView
+                            style="@style/Widget.Eco.Text.Title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/community_teams"
+                            android:layout_marginTop="28dp"
+                            android:accessibilityHeading="true" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/teamsRecycler"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false"
+                            android:layout_marginTop="10dp" />
+
+                        <TextView
+                            android:id="@+id/teamsEmpty"
+                            style="@style/Widget.Eco.Text.Muted"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/emptyTeams"
+                            android:layout_marginTop="8dp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/invitationsSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/invitationsRecycler"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false" />
+
+                        <TextView
+                            android:id="@+id/invitationsEmpty"
+                            style="@style/Widget.Eco.Text.Muted"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/invitation_none"
+                            android:layout_marginTop="24dp"
+                            android:gravity="center"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        <include
+            android:id="@+id/communityState"
+            layout="@layout/view_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+</LinearLayout>

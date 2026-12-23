@@ -30,6 +30,11 @@ class CoreServicesIntegrationTest {
     @Autowired PointRepository pointRepository;
     @Autowired NotificationRepository notificationRepository;
     @Autowired JdbcTemplate jdbc;
+    @Autowired FileStorageService fileStorageService;
+
+    private static byte[] jpegBytes() {
+        return new byte[]{(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0, 0, 16, 0, 0, 0, 1};
+    }
 
     @Test
     void loginReturnsJwtAndRoles() {
@@ -40,6 +45,13 @@ class CoreServicesIntegrationTest {
         assertNotNull(res.getToken());
         assertFalse(res.getToken().isBlank());
         assertTrue(res.getUser().getRoles().contains("MODERATOR"));
+    }
+
+    @Test
+    void fileStorageRejectsFakeJpegWithTrustedExtension() {
+        MockMultipartFile fake = new MockMultipartFile(
+                "files", "fake.jpg", "image/jpeg", "not-a-real-image".getBytes());
+        assertThrows(BadRequestException.class, () -> fileStorageService.store(fake));
     }
 
     @Test
@@ -58,7 +70,7 @@ class CoreServicesIntegrationTest {
         int before = participant.getTotalPoints();
 
         MockMultipartFile proof = new MockMultipartFile(
-                "files", "proof.jpg", "image/jpeg", "fake-image-bytes".getBytes());
+                "files", "proof.jpg", "image/jpeg", jpegBytes());
         Map<String, Object> submitted = participationService.submit(challenge.getId(), participant.getId(), "Preuve de test", List.of(proof));
         Long participationId = ((Number) submitted.get("id")).longValue();
         assertEquals("PENDING", submitted.get("status"));
@@ -93,7 +105,7 @@ class CoreServicesIntegrationTest {
         var target = challengeService.get(5L); // Douche de 5 minutes
         int before = userRepository.findById(participant.getId()).orElseThrow().getTotalPoints();
 
-        MockMultipartFile proof = new MockMultipartFile("files", "proof.jpg", "image/jpeg", "x".getBytes());
+        MockMultipartFile proof = new MockMultipartFile("files", "proof.jpg", "image/jpeg", jpegBytes());
         Map<String, Object> submitted = participationService.submit(target.getId(), participant.getId(), "Test refus", List.of(proof));
         Long id = ((Number) submitted.get("id")).longValue();
         Map<String, Object> rejected = participationService.reject(id, moderator.getId(), "Preuve insuffisante");

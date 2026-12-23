@@ -1,9 +1,29 @@
 SET FOREIGN_KEY_CHECKS=0;
+TRUNCATE TABLE season_rankings;
+TRUNCATE TABLE seasons;
+TRUNCATE TABLE challenge_media;
+TRUNCATE TABLE team_invitations;
+TRUNCATE TABLE user_notification_preferences;
+TRUNCATE TABLE mission_progress;
+TRUNCATE TABLE missions;
+TRUNCATE TABLE password_reset_tokens;
+TRUNCATE TABLE revoked_access_tokens;
+TRUNCATE TABLE refresh_tokens;
+TRUNCATE TABLE user_token_versions;
+TRUNCATE TABLE user_impact;
+TRUNCATE TABLE challenge_impact_config;
+TRUNCATE TABLE impact_factors;
+TRUNCATE TABLE user_badges;
+TRUNCATE TABLE badges;
+TRUNCATE TABLE user_streaks;
+TRUNCATE TABLE user_xp_transactions;
+TRUNCATE TABLE user_levels;
+TRUNCATE TABLE level_rules;
 TRUNCATE TABLE point_transactions;
 TRUNCATE TABLE participation_reviews;
 TRUNCATE TABLE participation_media;
 TRUNCATE TABLE participations;
-TRUNCATE TABLE user_rewards;
+TRUNCATE TABLE reward_redemptions;
 TRUNCATE TABLE favorites;
 TRUNCATE TABLE team_members;
 TRUNCATE TABLE teams;
@@ -85,4 +105,16 @@ INSERT INTO audit_logs (actor_id, action, entity_type, entity_id, details) VALUE
 (2, 'APPROVE_PARTICIPATION', 'PARTICIPATION', 1, 'Approved'),
 (2, 'APPROVE_PARTICIPATION', 'PARTICIPATION', 2, 'Approved'),
 (2, 'REJECT_PARTICIPATION', 'PARTICIPATION', 6, 'Rejected');
+INSERT INTO level_rules (level, xp_required, title) VALUES
+(1, 0, 'Graine'), (2, 100, 'Pousse'), (3, 300, 'Jeune arbre'),
+(4, 600, 'Bosquet'), (5, 1000, 'Gardien de la foret');
+INSERT INTO badges (code, name, description, icon, criteria_type, criteria_value) VALUES
+('FIRST_PARTICIPATION', 'Premier geste', 'Premiere participation approuvee', 'leaf', 'APPROVED_COUNT', 1),
+('FIVE_PARTICIPATIONS', 'Cinq gestes', 'Cinq participations approuvees', 'sprout', 'APPROVED_COUNT', 5),
+('POINTS_500', 'Eco engage', '500 points cumules', 'star', 'POINTS', 500),
+('LEVEL_3', 'Jeune arbre', 'Atteindre le niveau 3', 'tree', 'LEVEL', 3);
+INSERT INTO impact_factors (code, label, unit, source) VALUES
+('BIKE_KM', 'Emissions evitees par trajet a velo', 'kgCO2e/km', 'NOT_DOCUMENTED'),
+('WATER_LITRE', 'Eau economisee', 'L', 'NOT_DOCUMENTED'),
+('WASTE_KG', 'Dechets evites', 'kg', 'NOT_DOCUMENTED');
 SELECT 'SEED_OK' as result;
